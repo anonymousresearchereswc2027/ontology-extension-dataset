@@ -1,0 +1,8 @@
+PREFIX cgo: <https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?label WHERE {
+  ?pestType rdfs:subClassOf cgo:Pest .
+  ?pestType rdfs:label ?label .
+}
+ORDER BY ?label

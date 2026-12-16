@@ -1,0 +1,99 @@
+### Competency Questions used for this extension
+## 1. What type of climate screens can be installed in a greenhouse?
+## 2. Which type of climate screens can be used for cooling?
+## 3. What type of climate screens reduce light inside the greenhouse?
+
+### Some explanations about the proposed extension
+## In the CGO, there is cgo:Curtain and cgo:Screen. Both are subclassed of cgo:ConstructionPart.
+## In addition, there is the class cgo:ScreeningSystem, which is a subclass of ssn:System.
+## According to the greenhouse domain experts, cgo:ScreeningSystem should be the only one used, and cgo:Curtain and cgo:Screen should be removed from the ontology.
+## The reason is that screens are technical systems and not structural parts of the greenhouse. Moreover cgo:Curtain and cgo:Screen are interchangeable terms.
+## However, the class cgo:ScreeningSystem has a comment refering only to horizontal screens. This comment should be improved to include screens in general.
+
+cgo:ClimateScreen rdf:type owl:Class ; # This class could be omitted and all screen types could directly subclass cgo:ScreeningSystem
+  rdfs:label "Climate Screen"@en ;
+  rdfs:comment "A type of screening system used in greenhouse horticulture to regulate the indoor climate."@en ;
+  rdfs:subClassOf cgo:ScreeningSystem .
+
+cgo:EnergySavingScreen rdf:type owl:Class ;
+  rdfs:label "Energy Saving Screen"@en ;
+  rdfs:comment "A climate screen with a transparent structure designed to prevent heat loss while maintaining light transmission and moisture control."@en ;
+  rdfs:subClassOf cgo:ClimateScreen .
+
+cgo:LightDiffusionScreen rdf:type owl:Class ;
+  rdfs:label "Light Diffusion Screen"@en ;
+  rdfs:comment "A climate screen that scatters incoming sunlight so it reaches deeper layers of the crop, using a special structure combined with diffuse strips."@en ;
+  rdfs:subClassOf cgo:ClimateScreen .
+
+cgo:LightDiffusionClosedScreen rdf:type owl:Class ;
+  rdfs:label "Light Diffusion Closed Screen"@en ;
+  rdfs:comment "A light diffusion screen with a closed structure, suitable for regions with lower average temperatures."@en ;
+  rdfs:subClassOf cgo:LightDiffusionScreen .
+
+cgo:LightDiffusionOpenScreen rdf:type owl:Class ;
+  rdfs:label "Light Diffusion Open Screen"@en ;
+  rdfs:comment "A light diffusion screen with an open structure that allows airflow freely to the roof vents, suitable for warmer regions or crops that require extra cooling."@en ;
+  rdfs:subClassOf cgo:LightDiffusionScreen ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:CoolingFunction
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:LightReductionFunction
+  ] .
+
+cgo:SunShadingScreen rdf:type owl:Class ;
+  rdfs:label "Sun Shading Screen"@en ;
+  rdfs:comment "A climate screen designed to protect crops from direct sunlight and excessive light intensity."@en ;
+  rdfs:subClassOf cgo:ClimateScreen ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:CoolingFunction
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:LightReductionFunction
+  ] .
+
+cgo:LightRestrictionScreen rdf:type owl:Class ;
+  rdfs:label "Light Restriction Screen"@en ;
+  rdfs:comment "A climate screen designed to reduce the emission of assimilation lighting from the greenhouse to the surrounding environment, blocking light emission. Compatible with LED, HPS, and HID lighting."@en ;
+  rdfs:subClassOf cgo:ClimateScreen ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:CoolingFunction
+  ] .
+
+cgo:BlackoutScreen rdf:type owl:Class ;
+  rdfs:label "Blackout Screen"@en ;
+  rdfs:comment "A climate screen that completely blocks daylight from entering the greenhouse. It is used to control day length for crops where photoperiod is critical, such as chrysanthemums and medicinal plants."@en ;
+  rdfs:subClassOf cgo:ClimateScreen ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:CoolingFunction
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasFunction ;
+    owl:someValuesFrom cgo:LightReductionFunction
+  ] .
+
+cgo:Function rdf:type owl:Class ;
+  rdfs:label "Function"@en ;
+  rdfs:comment "A purpose or role that a system is designed to fulfil."@en .
+
+cgo:CoolingFunction rdf:type owl:Class ;
+  rdfs:label "Cooling Function"@en ;
+  rdfs:comment "The function of reducing temperature inside the greenhouse."@en ;
+  rdfs:subClassOf cgo:Function .
+
+cgo:LightReductionFunction rdf:type owl:Class ;
+  rdfs:label "Light Reduction Function"@en ;
+  rdfs:comment "The function of reducing the amount of light that reaches the greenhouse."@en ;
+  rdfs:subClassOf cgo:Function .
+
+cgo:hasFunction rdf:type owl:ObjectProperty ; # It could also be called hasSystemFunction to distinguish from other types of functions
+  rdfs:label "has function"@en ;
+  rdfs:comment "Relates a system to a function it is designed to fulfil."@en ;
+  rdfs:domain ssn:System ;
+  rdfs:range cgo:Function .

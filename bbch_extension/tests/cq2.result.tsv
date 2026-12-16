@@ -1,0 +1,2 @@
+plant	stage	time
+<https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#tomatoPlant_1>	<https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#FloweringStage>	"2024-03-15T10:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>

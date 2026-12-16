@@ -1,0 +1,15 @@
+PREFIX cgo: <https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?plant ?stage ?time
+WHERE {
+  ?obs rdf:type sosa:Observation ;
+       sosa:hasFeatureOfInterest ?plant ;
+       sosa:observedProperty cgo:PrincipalGrowthStage ;
+       sosa:hasResult ?result ;
+       sosa:resultTime ?time .
+  ?result rdf:type ?stage .
+  ?stage rdfs:subClassOf cgo:PrincipalGrowthStage .
+}

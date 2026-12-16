@@ -1,0 +1,119 @@
+### Competency Questions used for this extension
+## 1. What main types of diseases can occur in a greenhouse crop?
+## 2. What main types of pests can occur in a greenhouse crop?
+## 3. What types and subtypes of viral diseases can occur in a greenhouse crop?
+
+### Some explanations about the proposed extension
+## cgo:Disease and cgo:Pest already exist as standlone classes in the CGO.
+## These two could be grouped under the superclass cgo:BioticStress, but I left that out of the scope for this extension.
+## There are also some Object Properties such as cgo:foundOn, cgo:foundDisease, cgo:foundPest, but I'd propose to model this using the SSN/SOSA observation patterns, as done in SAREF
+
+cgo:ViralDisease rdf:type owl:Class ;
+  rdfs:label "Viral Disease"@en ;
+  rdfs:comment "A disease caused by a virus that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:Disease .
+
+cgo:FungalDisease rdf:type owl:Class ;
+  rdfs:label "Fungal Disease"@en ;
+  rdfs:comment "A disease caused by a fungus that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:Disease .
+
+cgo:BacterialDisease rdf:type owl:Class ;
+  rdfs:label "Bacterial Disease"@en ;
+  rdfs:comment "A disease caused by a bacterium that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:Disease .
+
+cgo:NematodeDisease rdf:type owl:Class ;
+  rdfs:label "Nematode Disease"@en ;
+  rdfs:comment "A disease caused by a nematode that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:Disease .
+
+cgo:InsectPest rdf:type owl:Class ;
+  rdfs:label "Insect Pest"@en ;
+  rdfs:comment "A pest that is an insect and can cause damage to plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:Pest .
+
+cgo:MitePest rdf:type owl:Class ;
+  rdfs:label "Mite Pest"@en ;
+  rdfs:comment "A pest that is a mite and can cause damage to plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:Pest .
+
+cgo:AphidTransmittedVirus rdf:type owl:Class ;
+  rdfs:label "Aphid Transmitted Virus"@en ;
+  rdfs:comment "A virus that is transmitted by aphids and can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ViralDisease .
+
+cgo:CucumberMosaicVirus rdf:type owl:Class ;
+  rdfs:label "Cucumber Mosaic Virus"@en ;
+  skos:altLabel "CMV"@en ;
+  rdfs:comment "A virus of the genus Cucumovirus and family Bromoviridae that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:AphidTransmittedVirus .
+
+cgo:PotyvirusGenus rdf:type owl:Class ;
+  rdfs:label "Potyvirus Genus"@en ;
+  rdfs:comment "A virus of the Potyviridae family that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:AphidTransmittedVirus .
+
+cgo:LuteovirusGenus rdf:type owl:Class ;
+  rdfs:label "Luteovirus Genus"@en ;
+  rdfs:comment "A virus of the Tombusviridae family that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:AphidTransmittedVirus .
+
+cgo:WhiteflyTransmittedVirus rdf:type owl:Class ;
+  rdfs:label "Whitefly Transmitted Virus"@en ;
+  rdfs:comment "A virus that is transmitted by whiteflies and can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ViralDisease .
+
+cgo:TomatoYellowLeafCurlVirus rdf:type owl:Class ;
+  rdfs:label "Tomato Yellow Leaf Curl Virus"@en ;
+  skos:altLabel "TYLCV"@en ;
+  rdfs:comment "A virus of the geminivirus genus that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:WhiteflyTransmittedVirus .
+
+cgo:ClosteroAndCloseroLikeVirus rdf:type owl:Class ;
+  rdfs:label "Clostero and Closero-like Virus"@en ;
+  rdfs:comment "A virus of the Closterovirus genus that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:WhiteflyTransmittedVirus .
+
+cgo:ThripsTransmittedVirus rdf:type owl:Class ;
+  rdfs:label "Thrips Transmitted Virus"@en ;
+  rdfs:comment "A virus that is transmitted by thrips and can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ViralDisease .
+
+cgo:TomatoSpottedWiltVirus rdf:type owl:Class ;
+  rdfs:label "Tomato Spotted Wilt Virus"@en ;
+  skos:altLabel "TSWV"@en ;
+  rdfs:comment "A virus of the Tospovirus genus of the family Bunyaviridae that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ThripsTransmittedVirus .
+
+cgo:BeetleTransmittedVirus rdf:type owl:Class ;
+  rdfs:label "Beetle Transmitted Virus"@en ;
+  rdfs:comment "A virus that is transmitted by beetles and can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ViralDisease .
+
+cgo:SquashMosaicVirus rdf:type owl:Class ;
+  rdfs:label "Squash Mosaic Virus"@en ;
+  skos:altLabel "SqMV"@en ;
+  rdfs:comment "A virus of the genus Comovirus that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:BeetleTransmittedVirus .
+
+cgo:FungiTransmittedVirus rdf:type owl:Class ;
+  rdfs:label "Fungi Transmitted Virus"@en ;
+  rdfs:comment "A virus that is transmitted by fungi and can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ViralDisease .
+
+cgo:MelonNecroticSpotVirus rdf:type owl:Class ;
+  rdfs:label "Melon Necrotic Spot Virus"@en ;
+  skos:altLabel "MNSV"@en ;
+  rdfs:comment "A virus of the genus Carmovirus of the family Tombusviridae that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:FungiTransmittedVirus .
+
+cgo:MechanicallyTransmittedVirus rdf:type owl:Class ;
+  rdfs:label "Mechanically Transmitted Virus"@en ;
+  rdfs:comment "A virus that is transmitted mechanically and easily spread by contact during cultural operations and can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:ViralDisease .
+
+cgo:TobamovirusGenus rdf:type owl:Class ;
+  rdfs:label "Tobamovirus Genus"@en ;
+  rdfs:comment "A virus of the genus Tobamovirus that can infect plants in a greenhouse crop."@en ;
+  rdfs:subClassOf cgo:MechanicallyTransmittedVirus .

@@ -1,0 +1,168 @@
+### Competency Questions used for this extension
+## 1. What are the BBCH principal growth stages of a plant and their BBCH codes?
+## 2. What is the BBCH principal growth stage of a plant at a given time?
+## 3. Given a specific BBCH principal growth stage, what is the plant part that is primarily developing during that stage?
+
+### Some explanations about the proposed extension
+## The BBCH codes are added as OWL restrictions such that the reasoner can infer the BBCH code of the instances of the different principal growth stages.
+## The CGO has been extended with this proposed extension in /tests/cgo_bbch_extended.ttl, which contains some example data to test the competency questions against the extended ontology.
+## CQ 2 (see the extended CGO and the SPARQL query inside /tests), is modeled using the SOSA pattern, where the principal growth stage of a plant is observed at a given time during an observation.
+
+
+cgo:PrincipalGrowthStage rdf:type owl:Class ;
+  rdfs:subClassOf sosa:ObservableProperty ;
+  rdfs:label "Principal Growth Stage"@en ;
+  rdfs:comment "A principal stage in the development of a plant, as defined by the BBCH scale and identified using numbers from 0 to 9."@en .
+
+cgo:GerminationStage rdf:type owl:Class ;
+  rdfs:label "Germination Stage"@en ;
+  rdfs:comment "Germination, sprouting, bud development."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "0" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Seed ;
+  ] .
+
+cgo:LeafDevelopmentStage rdf:type owl:Class ;
+  rdfs:label "Leaf Development Stage"@en ;
+  rdfs:comment "Leaf development (main shoot)."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "1" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Leaf ;
+  ] .
+
+cgo:FormationOfSideShootsStage rdf:type owl:Class ;
+  rdfs:label "Formation of Side Shoots Stage"@en ;
+  rdfs:comment "Formation of side shoots, tillering."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "2" ;
+  ] .
+
+cgo:StemElongationStage rdf:type owl:Class ;
+  rdfs:label "Stem Elongation Stage"@en ;
+  rdfs:comment "Stem elongation or rosete growth, shoot development (main shoot)."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "3" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Stem ;
+  ] .
+
+cgo:DevelopmentOfHarvestableVegetablesStage rdf:type owl:Class ;
+  rdfs:label "Development of Harvestable Vegetables Stage"@en ;
+  rdfs:comment "Development of harvestable vegetative plant parts or vegetatively propagated organs, booting (main shoot)."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "4" ;
+  ] .
+
+cgo:InflorescenceEmergenceStage rdf:type owl:Class ;
+  rdfs:label "Inflorescence Emergence Stage"@en ;
+  rdfs:comment "Inflorescence emergence (main shoot), heading."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "5" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Petal ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Flower ;
+  ] .
+
+cgo:FloweringStage rdf:type owl:Class ;
+  rdfs:label "Flowering Stage"@en ;
+  rdfs:comment "Flowering (main shoot)."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "6" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Petal ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Flower ;
+  ] .
+
+cgo:FruitDevelopmentStage rdf:type owl:Class ;
+  rdfs:label "Fruit Development Stage"@en ;
+  rdfs:comment "Development of fruit."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "7" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Fruit ;
+  ] .
+
+cgo:RipeningStage rdf:type owl:Class ;
+  rdfs:label "Ripening Stage"@en ;
+  rdfs:comment "Ripening or maturity of fruit and seed."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "8" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Fruit ;
+  ] .
+
+cgo:SenescenceStage rdf:type owl:Class ;
+  rdfs:label "Senescence Stage"@en ;
+  rdfs:comment "Senescence, beginning of dormancy."@en ;
+  rdfs:subClassOf cgo:PrincipalGrowthStage ;
+  rdfs:subClassOf [ 
+    rdf:type owl:Restriction ;
+    owl:onProperty cgo:hasBBCHCode ;
+    owl:hasValue "9" ;
+  ] ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+    owl:onProperty cgo:involvesPlantPart ;
+    owl:someValuesFrom cgo:Leaf ;
+  ] .
+
+cgo:hasBBCHCode rdf:type owl:DatatypeProperty ;
+  rdfs:comment "The BBCH code identifying a specific phenological growth stage according to the BBCH scale. A principal growth stage code is a one-digit number from 0 to 9. A sub-stage code is a two-digit number from 00 to 99. Codes may be expressed with up to 4 digits to encode different information about the growth stage and may contain capital case letters (e.g., 2NX)."@en ;
+  rdfs:domain cgo:PrincipalGrowthStage ;
+  rdfs:label "has BBCH code"@en ;
+  rdfs:range xsd:string ;
+  rdfs:seeAlso "https://en.wikipedia.org/wiki/BBCH-scale" .
+
+cgo:involvesPlantPart rdf:type owl:ObjectProperty ;
+  rdfs:comment "Links a principal growth stage to the plant part that is primarily developing during that stage."@en ;
+  rdfs:domain cgo:PrincipalGrowthStage ;
+  rdfs:label "involves plant part"@en ;
+  rdfs:range cgo:PlantPart .

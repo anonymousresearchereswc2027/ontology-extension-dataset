@@ -1,0 +1,11 @@
+PREFIX cgo: <https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?parentLabel ?childLabel
+WHERE {
+  ?parent rdfs:subClassOf cgo:ViralDisease .
+  ?child rdfs:subClassOf ?parent .
+  ?parent rdfs:label ?parentLabel .
+  ?child rdfs:label ?childLabel .
+}
+ORDER BY ?parentLabel ?childLabel
